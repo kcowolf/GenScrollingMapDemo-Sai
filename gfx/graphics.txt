@@ -1,0 +1,25 @@
+out_h "graphics.h" GRAPHICS_H
+out_c "graphics.c"
+library MDK
+
+image IMG_FG "TestMap1.png" FIX_COLORS
+image IMG_BG "TestMap2.png" FIX_COLORS
+
+palette PAL_FG
+palette_color PAL_FG 224 0 224
+palette_colors PAL_FG IMG_FG 0 0 640 528
+
+palette PAL_BG
+palette_colors PAL_BG IMG_BG 0 0 480 376
+
+palette_collection PAL_MAIN PAL_BG PAL_FG PAL_BG PAL_FG
+
+tileset TILESET_FG
+tilesetStartIdx TILESET_FG 1
+
+tilemap TILEMAP_FG IMG_FG PAL_MAIN TILESET_FG 0 0 80 66
+
+tileset TILESET_BG
+tilesetStartIdx TILESET_BG TILESET_FG
+
+tilemap TILEMAP_BG IMG_BG PAL_MAIN TILESET_BG 0 0 60 47
